@@ -1,0 +1,68 @@
+﻿<Window x:Class="ClickerGame.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Clicker Game" Height="700" Width="450">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Lucjanki i DPS -->
+        <StackPanel>
+            <TextBlock x:Name="LucjankiText" Text="Lucjanki: 0" FontSize="28" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="DpsText" Text="DPS: 0" FontSize="18" HorizontalAlignment="Center" Margin="0,5,0,10"/>
+            <ProgressBar x:Name="CelProgressBar" Height="20" Minimum="0" Maximum="50000" Value="0" Margin="0,5,0,10"/>
+        </StackPanel>
+
+        <!-- Klikacz jako obrazek -->
+        <Image x:Name="ClickerImage"
+               Grid.Row="1"
+               Width="150" Height="150"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               MouseDown="ClickButton_Click">
+            <Image.RenderTransform>
+                <ScaleTransform x:Name="ButtonScale" ScaleX="1" ScaleY="1"/>
+            </Image.RenderTransform>
+        </Image>
+
+        <!-- Efekt +X -->
+        <TextBlock x:Name="FloatingText"
+                   Text="+1"
+                   FontSize="22"
+                   Foreground="Green"
+                   Opacity="0"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   RenderTransformOrigin="0.5,0.5">
+            <TextBlock.RenderTransform>
+                <TranslateTransform x:Name="FloatTransform" Y="0"/>
+            </TextBlock.RenderTransform>
+        </TextBlock>
+
+        <!-- Panel dolny: ulepszenia i sklep -->
+        <Grid Grid.Row="2" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Ulepszenia kliknięcia" FontWeight="Bold" FontSize="18"/>
+                <Button x:Name="Upgrade1" Content="+1 (koszt 20)" Margin="0,5,0,0" Click="Upgrade1_Click"/>
+                <Button x:Name="Upgrade5" Content="+5 (koszt 100)" Margin="0,5,0,0" Click="Upgrade5_Click"/>
+                <Button x:Name="Upgrade10" Content="+10 (koszt 300)" Margin="0,5,0,0" Click="Upgrade10_Click"/>
+
+                <TextBlock Text="Auto-slave-lucjanki" FontWeight="Bold" FontSize="18" Margin="0,20,0,0"/>
+                <Button x:Name="Auto1" Content="Auto 1/s (koszt 50)" Margin="0,5,0,0" Click="Auto1_Click"/>
+                <Button x:Name="Auto5" Content="Auto 5/s (koszt 200)" Margin="0,5,0,0" Click="Auto5_Click"/>
+                <Button x:Name="Auto20" Content="Auto 20/s (koszt 800)" Margin="0,5,0,0" Click="Auto20_Click"/>
+
+                <TextBlock Text="Sklep graficzny" FontWeight="Bold" FontSize="18" Margin="0,20,0,0"/>
+                <Button x:Name="SkinBlue" Content="Tło: Niebieskie (koszt 150)" Margin="0,5,0,0" Click="SkinBlue_Click"/>
+                <Button x:Name="ButtonRed" Content="Klikacz: Czerwony (koszt 200)" Margin="0,5,0,0" Click="ButtonRed_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
